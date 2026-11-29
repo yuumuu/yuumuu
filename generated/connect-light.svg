@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="126" viewBox="0 0 920 126" role="img" aria-label="Connect with Haidar Yahya Mudhofar">
+  <defs>
+    <linearGradient id="conn-light-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F4F7FF" />
+      <stop offset="100%" stop-color="#EBF1FF" />
+    </linearGradient>
+    <linearGradient id="conn-light-aurora" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="50%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#9333EA" />
+    </linearGradient>
+    <radialGradient id="conn-light-blob1" cx="20%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="conn-light-blob2" cx="85%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#9333EA" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#9333EA" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="conn-light-blob3" cx="55%" cy="90%" r="50%">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="conn-light-clip">
+      <rect x="1" y="1" width="918" height="124" rx="18" />
+    </clipPath>
+    <pattern id="conn-light-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(79, 70, 229, 0.06)" stroke-width="1" />
+    </pattern>
+  </defs>
+  <style>
+    @keyframes conn-light-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    @keyframes conn-light-drift { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(12px, -8px); } }
+    .conn-light-dot { animation: conn-light-pulse 2.4s ease-in-out infinite; }
+    .conn-light-orb { animation: conn-light-drift 9s ease-in-out infinite; }
+  </style>
+  <g clip-path="url(#conn-light-clip)">
+    <rect x="1" y="1" width="918" height="124" rx="18" fill="url(#conn-light-bg)" />
+    <rect x="1" y="1" width="918" height="124" fill="url(#conn-light-grid)" />
+    <rect class="conn-light-orb" x="-40" y="-40" width="1000" height="206" fill="url(#conn-light-blob1)" />
+    <rect x="0" y="0" width="920" height="126" fill="url(#conn-light-blob2)" />
+    <rect x="0" y="0" width="920" height="126" fill="url(#conn-light-blob3)" />
+  </g>
+  <rect x="1" y="1" width="918" height="124" rx="18" fill="none" stroke="rgba(99, 102, 241, 0.18)" stroke-width="1.2" />
+  <rect x="28" y="1" width="864" height="2" rx="1" fill="url(#conn-light-aurora)" opacity="0.75" />
+  <text x="30" y="42" fill="#0F172A" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="800">Let's build something worth shipping.</text>
+  <text x="890" y="42" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">OPEN FOR COLLABORATION</text>
+  <rect x="30.0" y="68" width="133.5" height="32" rx="10" fill="#F1F5FF" stroke="rgba(99, 102, 241, 0.18)" stroke-width="1" /><circle cx="44.0" cy="84" r="4" fill="#38BDF8" /><text x="55.0" y="88.5" fill="#0F172A" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600">GitHub: @yuumuu</text> <rect x="175.5" y="68" width="292.2" height="32" rx="10" fill="#F1F5FF" stroke="rgba(99, 102, 241, 0.18)" stroke-width="1" /><circle cx="189.5" cy="84" r="4" fill="#818CF8" /><text x="200.5" y="88.5" fill="#0F172A" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600">Email: haidar.yahya.mudhofar@gmail.com</text> <rect x="479.7" y="68" width="181.8" height="32" rx="10" fill="#F1F5FF" stroke="rgba(99, 102, 241, 0.18)" stroke-width="1" /><circle cx="493.7" cy="84" r="4" fill="#C084FC" /><text x="504.7" y="88.5" fill="#0F172A" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600">Instagram: @haidaryuum</text>
+</svg>
