@@ -15,7 +15,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageEnhance, ImageOps
+from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "profile.config.json"
@@ -372,36 +372,41 @@ def render_ascii_portrait_svg(
     mode: str,
     box_x: float,
     box_y: float,
-    cols: int = 40,
-    rows: int = 23,
+    cols: int = 68,
+    rows: int = 38,
 ) -> str:
-    """Convert portrait image into Colored Aurora ASCII <text> rows."""
+    """Convert portrait image into high-detail Colored Aurora ASCII <text> rows."""
     rgba = img.convert("RGBA")
     w, h = rgba.size
     alpha_band = rgba.getchannel("A")
-    alpha_min, alpha_max = alpha_band.getextrema()
+    alpha_min, _ = alpha_band.getextrema()
     has_cutout = alpha_min < 240
 
-    # Smart framing: keep head & upper torso centered if image is vertical or has cutout alpha
+    # Tight head-and-shoulders framing for vertical portraits so facial details stay crisp
     bbox = alpha_band.getbbox() if has_cutout else None
-    side = min(w, h)
+    base_side = min(w, h)
     if bbox:
         bx0, by0, bx1, by1 = bbox
+        sub_w = bx1 - bx0
+        sub_h = by1 - by0
         cx = (bx0 + bx1) / 2.0
-        left = int(max(0, min(w - side, cx - side / 2.0)))
-        top = int(max(0, min(h - side, by0 - side * 0.04)))
+        # For full/half-body vertical cutouts, zoom into upper ~70% (head + shoulders + upper batik)
+        crop_side = int(min(base_side, sub_w * 0.86)) if sub_h > sub_w * 1.25 else base_side
+        left = int(max(0, min(w - crop_side, cx - crop_side / 2.0)))
+        top = int(max(0, min(h - crop_side, by0 - crop_side * 0.05)))
     else:
-        left = (w - side) // 2
-        top = int((h - side) * 0.15) if h > w else (h - side) // 2
+        crop_side = base_side
+        left = (w - crop_side) // 2
+        top = int((h - crop_side) * 0.12) if h > w else (h - crop_side) // 2
 
-    cropped = rgba.crop((left, top, left + side, top + side))
-    rgb_part = ImageEnhance.Contrast(cropped.convert("RGB")).enhance(1.22)
-    rgb_part = ImageEnhance.Color(rgb_part).enhance(1.18)
+    cropped = rgba.crop((left, top, left + crop_side, top + crop_side))
+    rgb_part = cropped.convert("RGB").filter(ImageFilter.UnsharpMask(radius=1.8, percent=135, threshold=2))
+    rgb_part = ImageEnhance.Contrast(rgb_part).enhance(1.28)
+    rgb_part = ImageEnhance.Color(rgb_part).enhance(1.12)
     r_g_b_a = rgb_part.convert("RGBA")
     r_g_b_a.putalpha(cropped.getchannel("A"))
     small = r_g_b_a.resize((cols, rows), Image.Resampling.LANCZOS)
 
-    # Detect non-alpha background brightness when image has no transparency
     bg_is_dark = True
     if not has_cutout:
         border_lums = []
@@ -411,7 +416,7 @@ def render_ascii_portrait_svg(
                 border_lums.append((0.299 * r + 0.587 * g + 0.114 * b) / 255.0)
         bg_is_dark = (sum(border_lums) / max(1, len(border_lums))) < 0.45
 
-    ramp = " .:-=+*#%@"
+    ramp = " .,:;i1tfLCG08@#"
     aurora_stops = [
         (56.0, 189.0, 248.0),
         (129.0, 140.0, 248.0),
@@ -419,9 +424,9 @@ def render_ascii_portrait_svg(
     ]
 
     lines_svg: list[str] = []
-    line_h = 9.3
-    start_x = box_x + 12
-    start_y = box_y + 18
+    line_h = 5.95
+    start_x = box_x + 11
+    start_y = box_y + 15
 
     for y in range(rows):
         row_runs: list[tuple[str, str]] = []
@@ -441,47 +446,47 @@ def render_ascii_portrait_svg(
                 ab = aurora_stops[1][2] * (1 - u) + aurora_stops[2][2] * u
 
             if has_cutout and pa < 45:
-                ch = "·"
-                hex_c = "#17223B" if mode == "dark" else "#DCE4F2"
+                ch = "·" if (x + y) % 2 == 0 else " "
+                hex_c = "#131D35" if mode == "dark" else "#DCE5F4"
             elif has_cutout:
                 if mode == "dark":
-                    # Ensure dark hair & batik remain visible on dark background while highlights shine
-                    idx = min(len(ramp) - 1, max(3, int((0.28 + lum * 0.72) * (len(ramp) - 1))))
+                    # Preserve facial depth: dark hair/eyes use sparser/medium glyphs & darker tone; skin highlights shine
+                    idx = min(len(ramp) - 1, max(2, int((0.18 + (lum ** 0.92) * 0.82) * (len(ramp) - 1))))
                     ch = ramp[idx]
-                    mr = max(pr, 48.0) * 0.58 + ar * 0.42
-                    mg = max(pg, 56.0) * 0.58 + ag * 0.42
-                    mb = max(pb, 84.0) * 0.58 + ab * 0.42
-                    boost = 0.85 + lum * 0.42
-                    hex_c = quantize_hex(mr * boost, mg * boost, mb * boost, step=18)
+                    mr = max(pr, 30.0) * 0.78 + ar * 0.22
+                    mg = max(pg, 36.0) * 0.78 + ag * 0.22
+                    mb = max(pb, 58.0) * 0.78 + ab * 0.22
+                    boost = 0.86 + lum * 0.34
+                    hex_c = quantize_hex(mr * boost, mg * boost, mb * boost, step=14)
                 else:
-                    # On light mode, darker hair/batik gets denser chars & deep ink; skin gets mid-density
+                    # On light mode, shadows (hair, eyes, collar) get dense deep ink; skin gets crisp mid-dark ink
                     inv = 1.0 - lum
-                    idx = min(len(ramp) - 1, max(3, int((0.26 + inv * 0.74) * (len(ramp) - 1))))
+                    idx = min(len(ramp) - 1, max(5, int((0.36 + (inv ** 0.85) * 0.64) * (len(ramp) - 1))))
                     ch = ramp[idx]
-                    mr = pr * 0.52 + ar * 0.38
-                    mg = pg * 0.52 + ag * 0.38
-                    mb = pb * 0.52 + ab * 0.48
-                    scale = 0.78 - inv * 0.32
-                    hex_c = quantize_hex(mr * scale, mg * scale, mb * scale, step=18)
+                    mr = pr * 0.72 + ar * 0.28
+                    mg = pg * 0.72 + ag * 0.28
+                    mb = pb * 0.72 + ab * 0.28
+                    scale = 0.60 - inv * 0.28
+                    hex_c = quantize_hex(mr * scale, mg * scale, mb * scale, step=14)
             else:
                 intensity = lum if bg_is_dark else (1.0 - lum)
                 idx = min(len(ramp) - 1, max(0, int((intensity ** 0.9) * (len(ramp) - 1))))
                 ch = ramp[idx] if intensity > 0.08 else "·"
                 if mode == "dark":
-                    mr = pr * 0.55 + ar * 0.45
-                    mg = pg * 0.55 + ag * 0.45
-                    mb = pb * 0.55 + ab * 0.45
-                    boost = 0.88 + intensity * 0.44
-                    hex_c = quantize_hex(mr * boost, mg * boost, mb * boost, step=18)
+                    mr = pr * 0.74 + ar * 0.26
+                    mg = pg * 0.74 + ag * 0.26
+                    mb = pb * 0.74 + ab * 0.26
+                    boost = 0.88 + intensity * 0.40
+                    hex_c = quantize_hex(mr * boost, mg * boost, mb * boost, step=14)
                 else:
                     if intensity <= 0.08:
                         hex_c = "#CBD5E1"
                     else:
-                        mr = pr * 0.35 + (ar * 0.55)
-                        mg = pg * 0.35 + (ag * 0.55)
-                        mb = pb * 0.35 + (ab * 0.70)
-                        scale = 0.72 - intensity * 0.25
-                        hex_c = quantize_hex(mr * scale, mg * scale, mb * scale, step=18)
+                        mr = pr * 0.65 + ar * 0.35
+                        mg = pg * 0.65 + ag * 0.35
+                        mb = pb * 0.65 + ab * 0.35
+                        scale = 0.76 - intensity * 0.30
+                        hex_c = quantize_hex(mr * scale, mg * scale, mb * scale, step=14)
 
             if row_runs and row_runs[-1][0] == hex_c:
                 row_runs[-1] = (hex_c, row_runs[-1][1] + ch)
@@ -494,7 +499,7 @@ def render_ascii_portrait_svg(
         cy = start_y + y * line_h
         lines_svg.append(
             f'<text x="{start_x:.1f}" y="{cy:.1f}" font-family="{FONT_MONO}" '
-            f'font-size="8.7" xml:space="preserve" letter-spacing="0.4">{tspans}</text>'
+            f'font-size="5.6" xml:space="preserve" letter-spacing="0.15">{tspans}</text>'
         )
 
     return "\n  ".join(lines_svg)
@@ -569,11 +574,11 @@ def build_hero_svg(config: dict[str, Any], portrait: Image.Image, mode: str) -> 
     uid = f"hero-{mode}"
 
     # Left ASCII Portrait Frame
-    p_x, p_y, p_w, p_h = 24, 24, 248, 276
-    ascii_art = render_ascii_portrait_svg(portrait, mode, p_x, p_y + 16, cols=40, rows=23)
+    p_x, p_y, p_w, p_h = 24, 24, 266, 276
+    ascii_art = render_ascii_portrait_svg(portrait, mode, p_x, p_y + 16, cols=68, rows=38)
 
     # Right side content
-    rx = 300
+    rx = 314
     status_text = config.get("status", "Open to collaborate").upper()
     loc_text = config.get("location", "Yogyakarta, Indonesia").upper()
 
