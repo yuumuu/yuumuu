@@ -1,0 +1,113 @@
+{
+  "username": "yuumuu",
+  "name": "Haidar Yahya Mudhofar",
+  "role": "Full-Stack Web & Mobile Developer",
+  "location": "Yogyakarta, Indonesia",
+  "status": "Open to collaborate",
+  "tagline": "Crafting fast web apps, developer tools, and Android experiences.",
+  "avatar_fallback_url": "https://avatars.githubusercontent.com/u/120004849?v=4",
+  "portrait_candidates": [
+    "assets/portrait.png",
+    "assets/portrait.jpg",
+    "assets/portrait.jpeg",
+    "assets/portrait.webp"
+  ],
+  "focus": {
+    "building": "Web toolchains, collaborative apps & Kotlin mobile UI",
+    "learning": "Rust & systems-level tooling",
+    "highlights": [
+      "PHP & Laravel",
+      "TypeScript & Svelte",
+      "Kotlin & Android",
+      "Exploring Rust"
+    ]
+  },
+  "tech_stack": [
+    {
+      "category": "Backend & Data",
+      "accent": "cyan",
+      "items": [
+        { "name": "PHP", "color": "#777BB4" },
+        { "name": "Laravel", "color": "#FF2D20" },
+        { "name": "Blade", "color": "#F7523F" },
+        { "name": "Node.js", "color": "#5FA04E" },
+        { "name": "MySQL", "color": "#4479A1" },
+        { "name": "PostgreSQL", "color": "#4169E1" },
+        { "name": "SQL Server", "color": "#CC2927" }
+      ]
+    },
+    {
+      "category": "Frontend & UI",
+      "accent": "indigo",
+      "items": [
+        { "name": "HTML", "color": "#E34F26" },
+        { "name": "CSS", "color": "#1572B6" },
+        { "name": "JavaScript", "color": "#F7DF1E" },
+        { "name": "TypeScript", "color": "#3178C6" },
+        { "name": "Svelte", "color": "#FF3E00" },
+        { "name": "Tailwind CSS", "color": "#06B6D4" }
+      ]
+    },
+    {
+      "category": "Mobile & Tools",
+      "accent": "violet",
+      "items": [
+        { "name": "Kotlin", "color": "#7F52FF" },
+        { "name": "Jetpack Compose", "color": "#4285F4" },
+        { "name": "Android", "color": "#3DDC84" },
+        { "name": "Git", "color": "#F05032" },
+        { "name": "Docker", "color": "#2496ED" },
+        { "name": "Figma", "color": "#F24E1E" }
+      ]
+    },
+    {
+      "category": "Exploring Next",
+      "accent": "teal",
+      "items": [
+        { "name": "Rust", "color": "#DEA584", "badge": "LEARNING" }
+      ]
+    }
+  ],
+  "featured_repos": [
+    {
+      "repo": "yuumuu/Staco",
+      "fallback_description": "Lightweight zero-build SPA framework powered by HTML, Tailwind CSS, and Alpine.js.",
+      "fallback_language": "JavaScript"
+    },
+    {
+      "repo": "yuumuu/yuumotion",
+      "fallback_description": "Offline-first hybrid workspace combining Kanban boards, TipTap docs, and Hono + Drizzle ORM.",
+      "fallback_language": "TypeScript"
+    },
+    {
+      "repo": "yuumuu/kylat",
+      "fallback_description": "Frontend toolchain compiling Livewire-style PHP components into fine-grained reactive JS signals.",
+      "fallback_language": "TypeScript"
+    },
+    {
+      "repo": "yuumuu/jadwal-kuliah",
+      "fallback_description": "Academic schedule and calendar information system for Informatics Technology at UMY.",
+      "fallback_language": "HTML"
+    }
+  ],
+  "socials": [
+    {
+      "label": "GitHub",
+      "handle": "@yuumuu",
+      "url": "https://github.com/yuumuu",
+      "color": "#38BDF8"
+    },
+    {
+      "label": "Email",
+      "handle": "haidar.yahya.mudhofar@gmail.com",
+      "url": "mailto:haidar.yahya.mudhofar@gmail.com",
+      "color": "#818CF8"
+    },
+    {
+      "label": "Instagram",
+      "handle": "@haidaryuum",
+      "url": "https://instagram.com/haidaryuum",
+      "color": "#C084FC"
+    }
+  ]
+}
